@@ -1,6 +1,8 @@
 package com.example.demo.entity;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import jakarta.persistence.*;
 
 @Entity
@@ -11,17 +13,18 @@ public class Booking {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.EAGER)
     private Agent agent;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.EAGER)
     private Vessel vessel;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.EAGER)
     private Port port;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.EAGER)
     private Cargo cargo;
+
 
     private String bookingDate;
     private String status;
